@@ -1,6 +1,8 @@
 import { Header } from '@/components/layout/Header';
 import { Hero } from '@/components/sections/Hero';
 import { Journey } from '@/components/sections/Journey';
+import { Projects } from '@/components/sections/Projects';
+import { TechStack } from '@/components/sections/TechStack';
 
 export default function HomePage() {
   return (
@@ -9,6 +11,8 @@ export default function HomePage() {
       <main>
         <Hero />
         <Journey />
+        <Projects />
+        <TechStack />
       </main>
     </>
   );

@@ -1,13 +1,17 @@
 export interface Project {
   id: string;
+  number: string;
   title: string;
+  category: string;
   description: string;
   technologies: string[];
   githubUrl?: string;
   liveUrl?: string;
-  imageUrl?: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
   isFeatured: boolean;
-  category: string;
 }
 
 export interface Education {
@@ -35,6 +39,19 @@ export interface CurrentDirection {
   };
 }
 
+export interface TechStack {
+  primary: string[];
+  categories: {
+    frontend: string[];
+    backend: string[];
+    databases: string[];
+    languages: string[];
+    tools: string[];
+  };
+  currentFocus: string;
+  futureDirection?: string;
+}
+
 export interface PortfolioData {
   personalInfo: {
     name: string;
@@ -43,7 +60,7 @@ export interface PortfolioData {
     university: string;
     primaryFocus: string;
   };
-  skills: string[];
+  techStack: TechStack;
   projects: Project[];
   journey: {
     education: Education;
