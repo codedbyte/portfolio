@@ -15,7 +15,7 @@ const playfair = Playfair_Display({
   variable: '--font-playfair',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://pullstack.net';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://derickrono.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
