@@ -33,7 +33,7 @@ export function Hero() {
                 <div className="w-12 h-[1px] bg-border my-6"></div>
 
                 <p className="text-muted leading-relaxed text-sm md:text-base max-w-sm">
-                  Derick Rono is a 3rd-year Software Engineering student at Multimedia University of Kenya with a focus on backend and full-stack development.
+                  I&apos;m a 3rd-year Software Engineering student at Multimedia University of Kenya, leaning toward backend engineering. I enjoy building useful products and learning through hands-on projects.
                 </p>
               </div>
             </Reveal>

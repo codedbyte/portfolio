@@ -29,7 +29,7 @@ export function TechStack() {
               What I Work With
             </h2>
             <p className="text-muted text-sm md:text-base leading-relaxed">
-              A growing toolkit shaped by building products, experimenting with different technologies, and going deeper into backend engineering.
+              My growing toolkit, shaped by building products, experimenting with different technologies, and going deeper into backend engineering.
             </p>
           </div>
         </Reveal>

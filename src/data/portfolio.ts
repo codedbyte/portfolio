@@ -17,7 +17,7 @@ export const portfolioData: PortfolioData = {
       languages: ['Python'],
       tools: ['Git', 'Ubuntu', 'Vercel']
     },
-    currentFocus: 'Currently going deeper into backend engineering and learning how to build reliable, maintainable systems and products.'
+    currentFocus: 'I\'m currently focused on going deeper into backend engineering and learning how to build reliable, maintainable systems and products.'
   },
   projects: [
     {
@@ -25,7 +25,7 @@ export const portfolioData: PortfolioData = {
       number: '01',
       title: 'Lunelle E-Commerce Backend',
       category: 'BACKEND / API',
-      description: 'Lunelle is a modular e-commerce REST API built with NestJS, TypeScript, and MongoDB, providing authentication, product catalog management, variants, cart and checkout processing, orders, promotions, wishlists, reviews, notifications, and newsletter subscriptions.',
+      description: 'I built Lunelle\'s backend as a modular e-commerce REST API using NestJS, TypeScript, and MongoDB. It provides authentication, product catalog management, variants, cart and checkout processing, orders, promotions, wishlists, reviews, notifications, and newsletter subscriptions.',
       technologies: ['NestJS', 'TypeScript', 'MongoDB', 'Mongoose', 'JWT', 'Passport.js'],
       githubUrl: 'https://github.com/codedbyte/lunelle-backend',
       image: '/images/project1.png',
@@ -39,10 +39,10 @@ export const portfolioData: PortfolioData = {
       number: '02',
       title: 'Lunelle Product Manager',
       category: 'FULL-STACK / PRODUCT',
-      description: 'A full-stack e-commerce platform combining a customer storefront with a protected administration dashboard for managing products, inventory, orders, and store activity. Includes a customer-facing shopping experience and a protected administration experience with analytics and revenue visualization.',
+      description: 'I built this full-stack e-commerce platform combining a customer storefront with a protected administration dashboard for managing products, inventory, orders, and store activity. It includes a customer-facing shopping experience and a protected administration experience with analytics and revenue visualization.',
       technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Recharts', 'Lucide React'],
       githubUrl: 'https://github.com/codedbyte/product-manager',
-      liveUrl: 'https://product-manager-alpha-two.vercel.app/',
+      liveUrl: 'https://lunelle-management.vercel.app',
       image: '/images/project2.png',
       imageAlt: 'Lunelle product management storefront and dashboard',
       imageWidth: 1356,
@@ -54,7 +54,7 @@ export const portfolioData: PortfolioData = {
       number: '03',
       title: 'Spotify Clone',
       category: 'FRONTEND / UI',
-      description: 'A Spotify-inspired music streaming interface built as a frontend challenge to deepen React and responsive UI development skills. Highlights include a responsive interface, music player UI, playlist and album views, and sidebar navigation.',
+      description: 'I built this Spotify-inspired music streaming interface as a frontend challenge to deepen my React and responsive UI development skills. Highlights include a responsive interface, music player UI, playlist and album views, and sidebar navigation.',
       technologies: ['React', 'JavaScript', 'Tailwind CSS', 'Vite'],
       githubUrl: 'https://github.com/codedbyte/spotify-clone',
       liveUrl: 'https://spotify-clone-ashen-phi.vercel.app/',
@@ -91,12 +91,12 @@ export const portfolioData: PortfolioData = {
       },
     ],
     currentDirection: {
-      positioning: 'Currently going deeper into backend engineering and product development.',
+      positioning: 'I\'m currently focusing on backend engineering and product development.',
       focusAreas: 'Building scalable APIs, database architecture, and full-stack product development.',
       founder: {
         role: 'Founder',
         company: 'Pullstack',
-        description: 'A venture focused on providing thoughtful software tools and services.',
+        description: 'I also founded Pullstack, where I work on larger software projects and solutions.',
         url: 'https://pullstack.net',
       },
     },

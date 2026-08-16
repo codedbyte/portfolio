@@ -20,7 +20,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://derickrono.vercel.a
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Derick Rono — Full-Stack Developer & Software Engineering Student',
-  description: 'Derick Rono is a Software Engineering student and full-stack developer focused on backend engineering, building scalable web applications and digital products.',
+  description: 'I\'m Derick Rono, a Software Engineering student and full-stack developer focused on backend engineering, building scalable web applications and digital products.',
   authors: [{ name: portfolioData.personalInfo.name }],
   creator: portfolioData.personalInfo.name,
   openGraph: {
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     title: 'Derick Rono — Full-Stack Developer & Software Engineering Student',
-    description: 'Derick Rono is a Software Engineering student and full-stack developer focused on backend engineering, building scalable web applications and digital products.',
+    description: 'I\'m Derick Rono, a Software Engineering student and full-stack developer focused on backend engineering, building scalable web applications and digital products.',
     siteName: 'codedbyte',
     images: [
       {
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     site: '@codedbyte',
     creator: '@codedbyte',
     title: 'Derick Rono — Full-Stack Developer & Software Engineering Student',
-    description: 'Derick Rono is a Software Engineering student and full-stack developer focused on backend engineering, building scalable web applications and digital products.',
+    description: 'I\'m Derick Rono, a Software Engineering student and full-stack developer focused on backend engineering, building scalable web applications and digital products.',
     images: ['/images/developer.jpg'],
   },
   alternates: {
