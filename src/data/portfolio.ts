@@ -91,14 +91,25 @@ export const portfolioData: PortfolioData = {
       },
     ],
     currentDirection: {
-      positioning: 'Full-stack developer',
-      focusAreas: 'Currently leaning toward backend engineering and interested in developing/building products.',
+      positioning: 'Currently going deeper into backend engineering and product development.',
+      focusAreas: 'Building scalable APIs, database architecture, and full-stack product development.',
       founder: {
         role: 'Founder',
         company: 'Pullstack',
-        description: 'Building software solutions and exploring practical products through Pullstack.',
+        description: 'A venture focused on providing thoughtful software tools and services.',
         url: 'https://pullstack.net',
       },
     },
+  },
+  contact: {
+    email: 'codedbyteofficial@gmail.com',
+    socials: {
+      github: 'https://github.com/codedbyte',
+      linkedin: 'https://www.linkedin.com/in/derickrono',
+      x: 'https://x.com/codedbyte',
+      instagram: 'https://www.instagram.com/codedbyte',
+      leetcode: 'https://leetcode.com/u/byderickrono/',
+    },
+    pullstack: 'https://pullstack.net',
   },
 };

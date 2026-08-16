@@ -52,6 +52,18 @@ export interface TechStack {
   futureDirection?: string;
 }
 
+export interface Contact {
+  email: string;
+  socials: {
+    github: string;
+    linkedin: string;
+    x: string;
+    instagram: string;
+    leetcode: string;
+  };
+  pullstack: string;
+}
+
 export interface PortfolioData {
   personalInfo: {
     name: string;
@@ -67,4 +79,5 @@ export interface PortfolioData {
     credentials: Credential[];
     currentDirection: CurrentDirection;
   };
+  contact: Contact;
 }
