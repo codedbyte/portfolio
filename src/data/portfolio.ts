@@ -60,4 +60,40 @@ export const portfolioData: PortfolioData = {
       category: 'Frontend',
     },
   ],
+  journey: {
+    education: {
+      institution: 'Multimedia University of Kenya',
+      program: 'Bachelor of Science in Software Engineering',
+      startDate: 'September 2024',
+      expectedEndDate: 'April 2028',
+      currentStatus: 'Currently in 3rd Year',
+    },
+    credentials: [
+      {
+        name: 'Legacy Responsive Web Design',
+        issuer: 'freeCodeCamp',
+        date: 'June 2024',
+      },
+      {
+        name: 'Python Developer',
+        issuer: 'SoloLearn',
+        date: 'November 2025',
+      },
+      {
+        name: 'AI for Software Developers',
+        issuer: 'Moringa School',
+        date: 'December 2025',
+      },
+    ],
+    currentDirection: {
+      positioning: 'Full-stack developer',
+      focusAreas: 'Currently leaning toward backend engineering and interested in developing/building products.',
+      founder: {
+        role: 'Founder',
+        company: 'Pullstack',
+        description: 'Building software solutions and exploring practical products through Pullstack.',
+        url: 'https://pullstack.net',
+      },
+    },
+  },
 };

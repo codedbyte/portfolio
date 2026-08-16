@@ -10,6 +10,31 @@ export interface Project {
   category: string;
 }
 
+export interface Education {
+  institution: string;
+  program: string;
+  startDate: string;
+  expectedEndDate: string;
+  currentStatus: string;
+}
+
+export interface Credential {
+  name: string;
+  issuer: string;
+  date: string;
+}
+
+export interface CurrentDirection {
+  positioning: string;
+  focusAreas: string;
+  founder: {
+    role: string;
+    company: string;
+    description: string;
+    url: string;
+  };
+}
+
 export interface PortfolioData {
   personalInfo: {
     name: string;
@@ -20,4 +45,9 @@ export interface PortfolioData {
   };
   skills: string[];
   projects: Project[];
+  journey: {
+    education: Education;
+    credentials: Credential[];
+    currentDirection: CurrentDirection;
+  };
 }
