@@ -22,6 +22,11 @@ export function Reveal({ children, delay = 0, className = '', width = '100%' }: 
       return () => clearTimeout(timer);
     }
 
+    if (typeof IntersectionObserver === 'undefined') {
+      const fallbackTimer = setTimeout(() => setHasRevealed(true), 0);
+      return () => clearTimeout(fallbackTimer);
+    }
+
     const currentRef = ref.current;
 
     const observer = new IntersectionObserver(
@@ -58,7 +63,7 @@ export function Reveal({ children, delay = 0, className = '', width = '100%' }: 
         style={{
           transitionDelay: `${delay}ms`,
         }}
-        className={`transition-all duration-700 ease-out ${
+        className={`reveal-element transition-all duration-700 ease-out ${
           hasRevealed
             ? 'opacity-100 translate-y-0'
             : 'opacity-0 translate-y-6 motion-reduce:opacity-100 motion-reduce:translate-y-0'

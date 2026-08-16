@@ -48,7 +48,7 @@ export function Hero() {
                   <div className="relative w-full h-full rounded-[200px] overflow-hidden bg-accent/20">
                     <Image
                       src="/images/developer.jpg"
-                      alt={`${portfolioData.personalInfo.name} portrait`}
+                      alt="Derick Rono"
                       fill
                       className="object-cover"
                       priority

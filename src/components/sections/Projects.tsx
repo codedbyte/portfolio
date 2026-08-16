@@ -22,7 +22,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               height={project.imageHeight}
               className="h-auto w-full object-contain transform transition-transform duration-700 group-hover:scale-[1.02]"
               sizes="(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 60vw"
-              priority={index === 0}
             />
           </div>
         </Reveal>
