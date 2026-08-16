@@ -2,150 +2,200 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 
 const NAVIGATION = [
-  { name: 'About', href: '#about' },
+  { name: 'Home', href: '#home' },
+  { name: 'Journey', href: '#journey' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Stack', href: '#tech-stack' },
   { name: 'Contact', href: '#contact' },
 ];
-
-function GithubIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  );
-}
-
-function LinkedinIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  const { socials } = portfolioData.contact;
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-background/90 backdrop-blur-md border-b border-border py-4' : 'bg-transparent py-6'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Logo/Name */}
-        <Link 
-          href="/" 
-          className="font-serif text-lg md:text-xl font-medium tracking-tight hover:opacity-70 transition-opacity"
-        >
-          {portfolioData.personalInfo.name.toUpperCase()}
-        </Link>
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-20% 0px -60% 0px',
+        threshold: 0
+      }
+    );
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          <ul className="flex items-center gap-8 text-sm font-medium text-muted">
-            {NAVIGATION.map((item) => (
-              <li key={item.name}>
-                <Link 
-                  href={item.href} 
-                  className="hover:text-foreground transition-colors uppercase tracking-widest text-[11px]"
-                >
-                  {item.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+    const sections = NAVIGATION.map(item => document.getElementById(item.href.substring(1))).filter(Boolean);
+    sections.forEach(section => {
+      if (section) observer.observe(section);
+    });
+
+    return () => {
+      sections.forEach(section => {
+        if (section) observer.unobserve(section);
+      });
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
+
+  return (
+    <>
+      <header 
+        className={`sticky top-0 z-[60] transition-colors duration-300 w-full ${
+          scrolled || isMobileMenuOpen
+            ? 'bg-background/90 backdrop-blur-md border-b border-border/50 py-4' 
+            : 'bg-transparent py-6'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           
-          <div className="h-4 w-[1px] bg-border mx-2"></div>
+          {/* Logo/Name */}
+          <Link 
+            href="#home" 
+            className="font-serif text-xl tracking-tight text-foreground hover:opacity-70 transition-opacity"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            codedbyte
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex flex-1 items-center justify-center">
+            <ul className="flex items-center gap-10 text-sm font-medium">
+              {NAVIGATION.map((item) => {
+                const isActive = activeSection === item.href.substring(1);
+                return (
+                  <li key={item.name}>
+                    <Link 
+                      href={item.href} 
+                      className={`relative py-2 transition-colors duration-300 ${isActive ? 'text-foreground' : 'text-muted hover:text-foreground'}`}
+                    >
+                      {item.name}
+                      {isActive && (
+                        <span className="absolute left-0 right-0 bottom-0 h-[1px] bg-foreground/50 transition-all duration-300" />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
           
-          <div className="flex items-center gap-4 text-muted">
-            <Link 
-              href="https://github.com/placeholder" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
-              aria-label="GitHub"
-            >
-              <GithubIcon className="w-[18px] h-[18px]" />
+          {/* Desktop Socials */}
+          <div className="hidden md:flex items-center gap-6 text-sm font-medium">
+            <Link href={socials.github} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors" aria-label="GitHub">
+              GitHub
             </Link>
-            <Link 
-              href="https://linkedin.com/in/placeholder" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon className="w-[18px] h-[18px]" />
+            <Link href={socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors" aria-label="LinkedIn">
+              LinkedIn
+            </Link>
+            <Link href={socials.x} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors" aria-label="X">
+              X
+            </Link>
+            <Link href={socials.instagram} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors" aria-label="Instagram">
+              Instagram
+            </Link>
+            <Link href={portfolioData.contact.pullstack} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors inline-flex items-center gap-0.5" aria-label="Pullstack">
+              Pullstack
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
-        </nav>
 
-        {/* Mobile Menu Button */}
-        <button 
-          className="md:hidden p-2 -mr-2 text-foreground"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={isMobileMenuOpen}
-        >
-          {isMobileMenuOpen ? <X className="w-5 h-5" strokeWidth={1.5} /> : <Menu className="w-5 h-5" strokeWidth={1.5} />}
-        </button>
-      </div>
+          {/* Mobile Menu Button */}
+          <button 
+            className="md:hidden p-2 -mr-2 text-foreground"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" strokeWidth={1.5} /> : <Menu className="w-6 h-6" strokeWidth={1.5} />}
+          </button>
+        </div>
+      </header>
 
       {/* Mobile Navigation Dropdown */}
-      {isMobileMenuOpen && (
-        <nav className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border shadow-sm py-6 px-6 flex flex-col gap-6">
-          <ul className="flex flex-col gap-6">
-            {NAVIGATION.map((item) => (
-              <li key={item.name}>
+      <div 
+        className={`md:hidden fixed inset-0 bg-background z-50 transition-opacity duration-300 overflow-y-auto ${
+          isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="flex flex-col min-h-[100dvh] pt-32 px-8 pb-12">
+          <nav className="flex flex-col gap-8 mb-16">
+            {NAVIGATION.map((item) => {
+              const isActive = activeSection === item.href.substring(1);
+              return (
                 <Link 
+                  key={item.name}
                   href={item.href} 
-                  className="block text-sm font-medium text-foreground uppercase tracking-widest"
+                  className={`text-3xl font-serif tracking-tight transition-colors ${isActive ? 'text-foreground' : 'text-muted hover:text-foreground'}`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.name}
                 </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="h-[1px] w-full bg-border"></div>
-          <div className="flex items-center gap-6 text-muted">
-            <Link 
-              href="https://github.com/placeholder" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
-              aria-label="GitHub"
-            >
-              <GithubIcon className="w-5 h-5" />
+              );
+            })}
+          </nav>
+
+          <div className="h-[1px] w-full bg-border/40 mb-12"></div>
+          
+          <div className="flex flex-wrap gap-8 text-sm font-medium">
+            <Link href={socials.github} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors" aria-label="GitHub">
+              GitHub
             </Link>
-            <Link 
-              href="https://linkedin.com/in/placeholder" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon className="w-5 h-5" />
+            <Link href={socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors" aria-label="LinkedIn">
+              LinkedIn
+            </Link>
+            <Link href={socials.x} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors" aria-label="X">
+              X
+            </Link>
+            <Link href={socials.instagram} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors" aria-label="Instagram">
+              Instagram
+            </Link>
+            <Link href={portfolioData.contact.pullstack} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-foreground transition-colors inline-flex items-center gap-0.5" aria-label="Pullstack">
+              Pullstack
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
-        </nav>
-      )}
-    </header>
+        </div>
+      </div>
+    </>
   );
 }

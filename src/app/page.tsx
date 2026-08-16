@@ -4,6 +4,7 @@ import { Journey } from '@/components/sections/Journey';
 import { Projects } from '@/components/sections/Projects';
 import { TechStack } from '@/components/sections/TechStack';
 import { Contact } from '@/components/sections/Contact';
+import { Footer } from '@/components/layout/Footer';
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
         <TechStack />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }
