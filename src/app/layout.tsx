@@ -52,7 +52,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable} antialiased`}>
-      <body className="min-h-screen flex flex-col font-sans selection:bg-foreground selection:text-background scroll-smooth">
+      <body className="min-h-screen flex flex-col font-sans selection:bg-foreground selection:text-background">
         {children}
       </body>
     </html>

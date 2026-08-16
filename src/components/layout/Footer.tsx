@@ -10,7 +10,11 @@ export function Footer() {
   const { socials, pullstack } = portfolioData.contact;
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ 
+      top: 0, 
+      behavior: prefersReducedMotion ? 'auto' : 'smooth' 
+    });
   };
 
   return (

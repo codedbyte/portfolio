@@ -20,6 +20,22 @@ export function Header() {
 
   const { socials } = portfolioData.contact;
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+    
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    
+    if (element) {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      element.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+      window.history.pushState(null, '', href);
+    }
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -92,7 +108,7 @@ export function Header() {
           <Link 
             href="#home" 
             className="font-serif text-xl tracking-tight text-foreground hover:opacity-70 transition-opacity"
-            onClick={() => setIsMobileMenuOpen(false)}
+            onClick={(e) => handleNavClick(e, '#home')}
           >
             codedbyte
           </Link>
@@ -106,6 +122,7 @@ export function Header() {
                   <li key={item.name}>
                     <Link 
                       href={item.href} 
+                      onClick={(e) => handleNavClick(e, item.href)}
                       className={`relative py-2 transition-colors duration-300 ${isActive ? 'text-foreground' : 'text-muted hover:text-foreground'}`}
                     >
                       {item.name}
@@ -166,7 +183,7 @@ export function Header() {
                   key={item.name}
                   href={item.href} 
                   className={`text-3xl font-serif tracking-tight transition-colors ${isActive ? 'text-foreground' : 'text-muted hover:text-foreground'}`}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={(e) => handleNavClick(e, item.href)}
                 >
                   {item.name}
                 </Link>
