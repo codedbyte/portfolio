@@ -24,7 +24,7 @@ export function Hero() {
         />
       </picture>
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/30" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/50" />
 
       <div
         aria-hidden="true"
