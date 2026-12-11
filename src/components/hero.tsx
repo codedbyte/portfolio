@@ -8,15 +8,21 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate ml-[calc(50%_-_50vw)] flex min-h-[100svh] w-screen max-w-none flex-col justify-end overflow-hidden border-b border-line/60"
     >
-      <Image
-        src="/images/derick-rono-hero.jpg"
-        alt="Portrait of Derick Rono, backend and AI software engineer in Nairobi."
-        fill
-        preload
-        fetchPriority="high"
-        sizes="100vw"
-        className="object-cover object-[70%_30%] brightness-[1.45] contrast-[1.03] saturate-[1.02]"
-      />
+      <picture className="absolute inset-0">
+        <source
+          media="(max-width: 767px)"
+          srcSet="/images/derick-rono-hero-mobile.jpg"
+        />
+        <Image
+          src="/images/derick-rono-hero.jpg"
+          alt="Portrait of Derick Rono, backend and AI software engineer in Nairobi."
+          fill
+          fetchPriority="high"
+          quality={90}
+          sizes="100vw"
+          className="object-cover object-[70%_30%] brightness-[1.45] contrast-[1.03] saturate-[1.02]"
+        />
+      </picture>
 
       <div
         aria-hidden="true"
