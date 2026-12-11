@@ -24,6 +24,8 @@ export function Hero() {
         />
       </picture>
 
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/30" />
+
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(232,93,4,0.32),transparent_48%)] mix-blend-screen"
