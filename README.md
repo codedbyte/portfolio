@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Derick Rono: Backend & AI Software Engineer
 
-## Getting Started
+A dark, single-page editorial portfolio for Derick Rono, a backend and AI software engineer based in Nairobi, Kenya. The site is built with the modern Next.js stack and tuned for both classic SEO and generative-engine optimization (GEO).
 
-First, run the development server:
+All copy, experience, projects, skills, and contact details live in one content file so the site can be updated without touching the layout.
+
+## Stack
+
+- Next.js 16 App Router (Turbopack, Cache Components, Partial Prefetching)
+- React 19 + TypeScript
+- Tailwind CSS v4
+- `next/font` with self-hosted Archivo for display type and Inter for readable body/UI text
+- `next/image` with local, optimized imagery
+- No UI or animation dependencies. CSS scroll-driven reveals with a reduced-motion fallback
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Production checks:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm lint
+pnpm build
+pnpm start
+```
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+Everything editable is in [`src/content/site.ts`](src/content/site.ts):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- name, role, company, email, phone, location, timezone, availability
+- hero statement, professional summary, and about copy
+- stats, services, skills, education, and certifications
+- work experience and selected projects
+- footer navigation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The page composition lives in [`src/app/page.tsx`](src/app/page.tsx), and reusable sections live in `src/components`:
 
-## Deploy on Vercel
+- `hero.tsx`: full-bleed hero with direct email and phone links
+- `about.tsx`: summary, stats, services, and at-a-glance facts
+- `experience.tsx`: full work history from the resume
+- `projects.tsx`: selected systems with measurable outcomes
+- `skills.tsx`: grouped technical skills and education
+- `faq.tsx`: direct questions and answers about Derick Rono, services, agency hiring, technologies, and contact details
+- `site-footer.tsx`: prominent contact block and site navigation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## SEO
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Per-page metadata, title template, canonical URL, Open Graph profile data, X/Twitter cards
+- Dynamically generated 1200×630 OG and Twitter images
+- JSON-LD graph: `WebSite`, `Person`, `Organization`, `ProfilePage`, `ProfessionalService`, project and experience `ItemList`s, and `BreadcrumbList`
+- `sitemap.xml`, `robots.txt`, and a web app manifest
+- Descriptive alt text, semantic landmarks, skip link, keyboard focus styles, and reduced-motion support
+- Local images, preloaded hero image, responsive `sizes`, and self-hosted fonts
+
+## GEO
+
+- `/llms.txt`: concise, factual entity summary for AI assistants
+- `/llms-full.txt`: full site content in Markdown
+- Crawler-friendly robots rules for major AI agents
+- Clear, quotable statements of who, what, where, experience, projects, skills, and contact details
+
+Set your production domain in `.env`:
+
+```bash
+cp .env.example .env.local
+# NEXT_PUBLIC_SITE_URL=https://derickrono.vercel.app
+```
+
+## Images
+
+Local imagery lives in `public/images`. The hero portrait is `derick-rono-hero.jpg`. Replace it with a newer portrait or project imagery when needed.
+
+## Deploy
+
+The project is ready for Vercel or any Node-capable host. Add `NEXT_PUBLIC_SITE_URL` to the environment and update the company/social links in `src/content/site.ts` if they change.
